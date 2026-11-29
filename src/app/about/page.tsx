@@ -48,55 +48,64 @@ export const metadata: Metadata = {
 const About = () => {
   return (
     <>
-      <ChatBot minimize={true}/>
-      <div className="about-bg">
-      <Navbar hidetitle={false} />
-        <section className="text-gray-400 body-font">
-          <div className="container px-5 py-5 mx-auto  flex flex-col">
-            <div className="lg:w-4/6 mx-auto">
-              <div className="flex flex-col sm:flex-row mt-10">
-                <div className="sm:w-1/3 text-center sm:pr-8 sm:py-8">
-                  <div className="rounded-full inline-flex items-center justify-center bg-gray-800 text-gray-600">
-                    <Image src={"/me.jpg"} className="rounded-full" height={500} width={500} alt="IMage"/>
+      <ChatBot minimize={true} />
+      <div className="about-bg min-h-screen flex flex-col">
+        <Navbar hidetitle={false} />
+        <section className="text-gray-300 body-font flex-1 flex items-center py-6 sm:py-10">
+          <div className="container px-4 sm:px-6 lg:px-8 mx-auto flex flex-col items-center">
+            <div className="w-full max-w-4xl bg-gray-900/80 backdrop-blur-sm border border-gray-800 rounded-2xl p-6 sm:p-8 md:p-10 shadow-2xl">
+              <div className="flex flex-col md:flex-row items-center md:items-start gap-6 sm:gap-8">
+                <div className="w-full md:w-1/3 flex flex-col items-center text-center">
+                  <div className="w-36 h-36 sm:w-44 sm:h-44 md:w-48 md:h-48 rounded-full overflow-hidden shadow-xl ring-4 ring-cyan-500/40">
+                    <Image
+                      src="/me.jpg"
+                      className="w-full h-full object-cover"
+                      height={500}
+                      width={500}
+                      priority
+                      alt="Paras Punjabi"
+                    />
                   </div>
-                  <div className="flex flex-col items-center text-center justify-center">
-                    <h2 className="font-medium title-font mt-4 text-white text-2xl">
-                      Paras Punjabi
-                    </h2>
-                  </div>
+                  <h2 className="font-semibold title-font mt-4 text-white text-2xl sm:text-3xl">
+                    Paras Punjabi
+                  </h2>
+                  <span className="text-cyan-400 text-sm sm:text-base mt-1">Software Engineer</span>
                 </div>
-                <div className="sm:w-2/3 sm:pl-8 sm:py-8 sm:border-l border-gray-800 sm:border-t-0 border-t mt-4 pt-4 sm:mt-0 text-center sm:text-left">
-                  <p className="leading-relaxed text-xl mb-4">
-                    Hey! My name is <b>Paras Punjabi</b>, I am from Indore, Madhya Pradesh. I have completed my B.Tech from <b>National Institute of Technology Patna (NITP)</b> in <b>Computer Science and Engineering (CSE)</b> branch. My areas of interest are Full Stack Web Development, Machine Learning, Deep Learning and Problem Solving. My aspiration is to become a good Software Developer Engineer and contribute more in this field.
+                <div className="w-full md:w-2/3 md:pl-6 md:border-l border-gray-800 flex flex-col text-center md:text-left">
+                  <p className="leading-relaxed text-base sm:text-lg md:text-xl text-gray-200 mb-6">
+                    Hey! My name is <b className="text-white">Paras Punjabi</b>, I am from Indore, Madhya Pradesh. I have completed my B.Tech from <b className="text-white">National Institute of Technology Patna (NITP)</b> in <b className="text-white">Computer Science and Engineering (CSE)</b> branch. My areas of interest are Full Stack Web Development, Machine Learning, Deep Learning and Problem Solving. My aspiration is to become a good Software Developer Engineer and contribute more in this field.
                   </p>
-                  <div className="inline-flex sm:ml-auto sm:mt-0 mt-4 justify-center sm:justify-start">
-                <Link target="_blank" href="https://www.facebook.com/paras.punjabi.7/" className="text-gray-400">
-                  <FaFacebookSquare className="text-3xl"/>
-                </Link>
-                <Link target="_blank" href="https://www.instagram.com/paras.punjabi.7/?hl=en" className="ml-3 text-gray-400">
-                  <FaInstagram className="text-3xl"/>
-                </Link>
-                <Link target="_blank" href="https://www.linkedin.com/in/paras-punjabi-0b7669220/" className="ml-3 text-gray-400">
-                  <FaLinkedin className="text-3xl"/>
-                </Link>
-                <Link target="_blank" href="https://www.github.com/Paras-Punjabi" className="ml-3 text-gray-400">
-                  <FaGithub className="text-3xl"/>
-                </Link>
-                <Link target="_blank" href="https://leetcode.com/Paras_Punjabi/" className="ml-3 text-gray-400">
-                  <SiLeetcode className="text-3xl"/>
-                </Link>
-          </div>
-            <div className="flex justify-center sm:justify-start">
-              <Link href="https://drive.google.com/file/d/1WmSPWJWljaLP5DN6GzeiLNYABRABfVLf/view?usp=drive_link" target="_blank">
-                <button className="btn text-xl border rounded-md p-2 my-5 hover:bg-slate-300 hover:text-black transition-colors flex justify-between items-center"><span className="mx-1">Resume</span> <span className="mx-1"><FaLongArrowAltRight/></span>  </button>
-              </Link>
-            </div>
+                  <div className="flex flex-wrap items-center justify-center md:justify-start gap-5">
+                    <Link target="_blank" href="https://www.facebook.com/paras.punjabi.7/" className="text-gray-400 hover:text-cyan-400 transition-colors" aria-label="Facebook">
+                      <FaFacebookSquare className="text-2xl sm:text-3xl" />
+                    </Link>
+                    <Link target="_blank" href="https://www.instagram.com/paras.punjabi.7/" className="text-gray-400 hover:text-cyan-400 transition-colors" aria-label="Instagram">
+                      <FaInstagram className="text-2xl sm:text-3xl" />
+                    </Link>
+                    <Link target="_blank" href="https://www.linkedin.com/in/paras-punjabi-0b7669220/" className="text-gray-400 hover:text-cyan-400 transition-colors" aria-label="LinkedIn">
+                      <FaLinkedin className="text-2xl sm:text-3xl" />
+                    </Link>
+                    <Link target="_blank" href="https://www.github.com/Paras-Punjabi" className="text-gray-400 hover:text-cyan-400 transition-colors" aria-label="GitHub">
+                      <FaGithub className="text-2xl sm:text-3xl" />
+                    </Link>
+                    <Link target="_blank" href="https://leetcode.com/Paras_Punjabi/" className="text-gray-400 hover:text-cyan-400 transition-colors" aria-label="LeetCode">
+                      <SiLeetcode className="text-2xl sm:text-3xl" />
+                    </Link>
+                  </div>
+                  <div className="flex justify-center md:justify-start mt-6">
+                    <Link href="https://drive.google.com/file/d/1WmSPWJWljaLP5DN6GzeiLNYABRABfVLf/view?usp=drive_link" target="_blank">
+                      <button className="btn text-base sm:text-lg border border-cyan-400/80 text-cyan-300 hover:bg-cyan-400 hover:text-black rounded-lg px-5 py-2.5 transition-all flex items-center gap-2 font-medium shadow-md">
+                        <span>Resume</span>
+                        <FaLongArrowAltRight />
+                      </button>
+                    </Link>
+                  </div>
                 </div>
               </div>
             </div>
           </div>
         </section>
-        </div>
+      </div>
     </>
   );
 };

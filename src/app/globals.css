@@ -2,96 +2,117 @@
 @tailwind components;
 @tailwind utilities;
 
-.bg{
-    background-position: center;
-    background-repeat: no-repeat;
-    background-attachment: fixed;
-    background-size: 100vw 100vh;
-    height: 100vh;
-    width: 100vw;
-    background-image : linear-gradient(rgba(0, 0, 0, 0.6),rgba(0, 0, 0, 0.6)) , url("/bg1.jpg");
+html,
+body {
+    overflow-x: hidden;
+    max-width: 100%;
+    background-color: #0b0f19;
+    color: #f3f4f6;
 }
 
-.about-bg{
+/* =========================================================
+   Unified Single Theme: All pages share this cohesive dark theme
+   ========================================================= */
+.bg,
+.about-bg,
+.edu-bg,
+.skills-bg,
+.work-bg,
+.contact-bg,
+.site-bg {
     background-position: center;
     background-repeat: no-repeat;
     background-attachment: fixed;
-    background-size: 100vw 100vh;
+    background-size: cover;
     min-height: 100vh;
-    min-width: 100vw;
-    background-image: url("/bg5.jpg");
-}
-
-.edu-bg{
-    background-position: center;
-    background-repeat: no-repeat;
-    background-attachment: fixed;
-    background-size: 100% 100%;
-    min-height: 100vh;
-    min-width: 100vw;
-    background-image : linear-gradient(rgba(0, 0, 0, 0.8),rgba(0, 0, 0, 0.8)) , url("/bg3.jpg");
-}
-
-.skills-bg{
-    background-position: center;
-    background-repeat: no-repeat;
-    background-attachment: fixed;
-    background-size: 100% 100%;
-    min-height: 100vh;
-    min-width: 100vw;
-    background-image : linear-gradient(rgba(0, 0, 0, 0.8),rgba(0, 0, 0, 0.8)) , url("/bg6.jpg");
-}
-
-.work-bg{
-    background-position: center;
-    background-repeat: no-repeat;
-    background-attachment: fixed;
-    background-size: 100% 100%;
-    height: 100%;
     width: 100%;
-    background-image : linear-gradient(rgba(0, 0, 0, 0.7),rgba(0, 0, 0, 0.7)) , url("/bg4.jpg");
-}
-.contact-bg{
-    background-color: #111827;
+    background-image: linear-gradient(rgba(11, 15, 25, 0.78), rgba(11, 15, 25, 0.82)), url("/bg1.jpg");
 }
 
-.bg-indigo-600.text-white.p-3.flex.justify-between.items-center {
-        background: linear-gradient(90deg, #7c3aed 0%, #06b6d4 100%);
-        box-shadow: inset 0 -6px 18px rgba(2,6,23,0.45);
+/* Fix mobile fixed background attachment rendering bugs in iOS/Android */
+@media (max-width: 768px) {
+    .bg,
+    .about-bg,
+    .edu-bg,
+    .skills-bg,
+    .work-bg,
+    .contact-bg,
+    .site-bg {
+        background-attachment: scroll;
+        background-size: cover;
+    }
 }
 
-/* bot message bubble — subtle glassy gradient with soft border & glow */
+/* Chatbot Theme Styling */
 .bot-bubble {
-        background: linear-gradient(180deg, rgba(59,130,246,0.06) 0%, rgba(15,23,42,0.72) 100%);
-        border: 1px solid rgba(99,102,241,0.12);
-        color: #e6f7ff;
-        box-shadow: 0 8px 20px rgba(2,6,23,0.5);
+    background: rgba(30, 41, 59, 0.85);
+    border: 1px solid rgba(71, 85, 105, 0.5);
+    color: #f1f5f9;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.3);
 }
 
-/* user message: keep the existing bg color from Tailwind but apply a soft sheen/shade */
 .user-bubble {
-        /* overlay a subtle sheen while preserving the underlying bg color (.bg-[#384856]) */
-        background-image: linear-gradient(180deg, rgba(255,255,255,0.03) 0%, rgba(0,0,0,0.18) 100%);
-        background-blend-mode: overlay;
-        border: 1px solid rgba(88,101,115,0.18);
-        color: #e9f7f0;
-        box-shadow: 0 6px 14px rgba(2,6,23,0.32);
+    background: linear-gradient(135deg, #0891b2 0%, #2563eb 100%);
+    border: 1px solid rgba(6, 182, 212, 0.35);
+    color: #ffffff;
+    box-shadow: 0 4px 16px rgba(8, 145, 178, 0.25);
 }
 
-/* keep text wrapping neat on small screens */
-.bot-bubble .whitespace-pre-wrap,
-.user-bubble .whitespace-pre-wrap {
-        color: inherit;
+.chat-markdown p {
+    margin-bottom: 0.5rem;
+}
+.chat-markdown p:last-child {
+    margin-bottom: 0;
+}
+.chat-markdown ul {
+    margin-left: 1.25rem;
+    margin-bottom: 0.5rem;
+    list-style-type: disc;
+}
+.chat-markdown ol {
+    margin-left: 1.25rem;
+    margin-bottom: 0.5rem;
+    list-style-type: decimal;
+}
+.chat-markdown li {
+    margin-bottom: 0.25rem;
+}
+.chat-markdown a {
+    color: #38bdf8;
+    text-decoration: underline;
+    word-break: break-all;
+}
+.chat-markdown code {
+    background-color: rgba(15, 23, 42, 0.6);
+    padding: 0.15rem 0.35rem;
+    border-radius: 0.25rem;
+    font-size: 0.85em;
+    color: #67e8f9;
+    font-family: monospace;
+}
+.chat-markdown pre {
+    background-color: rgba(15, 23, 42, 0.8);
+    padding: 0.75rem;
+    border-radius: 0.5rem;
+    overflow-x: auto;
+    margin: 0.5rem 0;
+    border: 1px solid rgba(51, 65, 85, 0.6);
 }
 
-.chat-scroll::-webkit-scrollbar { width: 10px; }
-.chat-scroll::-webkit-scrollbar-track { background: transparent; }
+.chat-scroll::-webkit-scrollbar {
+    width: 6px;
+}
+.chat-scroll::-webkit-scrollbar-track {
+    background: transparent;
+}
 .chat-scroll::-webkit-scrollbar-thumb {
-    background: linear-gradient(180deg,#64748b 0%, #06b6d4 100%);
+    background: rgba(100, 116, 139, 0.5);
     border-radius: 9999px;
-    border: 2px solid rgba(0,0,0,0.25);
 }
 .chat-scroll::-webkit-scrollbar-thumb:hover {
-    background: linear-gradient(180deg,#4b5563 0%, #0ea5a7 100%);
+    background: #0891b2;
 }
-.chat-scroll { scrollbar-width: thin; scrollbar-color: #06b6d4 transparent; }
+.chat-scroll {
+    scrollbar-width: thin;
+    scrollbar-color: rgba(100, 116, 139, 0.5) transparent;
+}

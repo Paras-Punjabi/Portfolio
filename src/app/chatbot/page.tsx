@@ -1,5 +1,6 @@
 import React from 'react'
 import Chatbot from '@/components/ChatBot'
+import Navbar from '@/components/Navbar'
 import type { Metadata } from 'next'
 
 export const metadata: Metadata = {
@@ -43,10 +44,17 @@ export const metadata: Metadata = {
 
 const ChatBotNewTab = () => {
   return (
-    <>
-    <Chatbot minimize={false} />
-    </>
-  )
-}
+    <div className="about-bg min-h-screen flex flex-col relative overflow-hidden">
+      {/* Ambient glow effects */}
+      <div className="absolute top-1/4 left-1/2 -translate-x-1/2 w-96 h-96 bg-cyan-500/10 rounded-full blur-3xl pointer-events-none" />
+      <div className="absolute bottom-10 right-1/4 w-80 h-80 bg-indigo-500/10 rounded-full blur-3xl pointer-events-none" />
+
+      <Navbar hidetitle={false} />
+      <main className="flex-1 flex items-center justify-center px-3 sm:px-6 lg:px-8 py-3 sm:py-5 w-full relative z-10">
+        <Chatbot minimize={false} />
+      </main>
+    </div>
+  );
+};
 
 export default ChatBotNewTab

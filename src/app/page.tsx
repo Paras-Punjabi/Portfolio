@@ -17,19 +17,17 @@ const Page = () => {
   })[0];
   return (
     <>
-      <div className="bg text-white">
+      <div className="bg text-white min-h-screen flex flex-col">
         <Navbar hidetitle={false} />
-        <div
-          className="flex items-center justify-evenly flex-col w-screen h-[72%] md:h-[75%] lg:h-[78%]"
-        >
-            <div className="text-center text-[35px] md:text-5xl lg:text-7xl xl:text-9xl">
-            {text}
+        <div className="flex-1 flex items-center justify-center px-4 sm:px-6 py-10 w-full">
+          <div className="text-center text-2xl sm:text-4xl md:text-6xl lg:text-7xl xl:text-8xl font-bold tracking-tight max-w-6xl break-words">
+            <span>{text}</span>
             <Cursor
               cursorBlinking={true}
               cursorStyle="|"
               cursorColor="white"
             />
-            </div>
+          </div>
         </div>
       </div>
     </>

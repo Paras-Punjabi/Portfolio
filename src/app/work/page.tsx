@@ -55,53 +55,53 @@ const Work = async () => {
   const projects = await dbConnection.select().from(projectsTable);
   
   return (
-    <div className="work-bg">
+    <div className="work-bg min-h-screen flex flex-col">
       <Navbar hidetitle={false} />
-      <section className="text-gray-400 body-font p-1">
-        <div className="container px-5 mx-auto">
-          <div className="flex flex-wrap w-full mb-7 flex-col items-center text-center">
-            <h1 className="sm:text-4xl text-5xl font-medium title-font mb-2 text-white">
+      <section className="text-gray-300 body-font flex-1 py-8 sm:py-12">
+        <div className="container px-4 sm:px-6 lg:px-8 mx-auto">
+          <div className="flex flex-col items-center text-center w-full mb-8 sm:mb-12">
+            <h1 className="text-3xl sm:text-4xl md:text-5xl font-bold title-font mb-2 text-white">
               Work I&apos;ve done
             </h1>
-            <p className="lg:w-1/2 w-full text-lg leading-relaxed text-opacity-80">
-              More work will be soon...
+            <p className="max-w-xl text-sm sm:text-base md:text-lg text-gray-300">
+              Featured projects, machine learning models, and full-stack applications.
             </p>
           </div>
-            <div className="flex flex-wrap justify-center">
+          <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4 sm:gap-6">
             {projects.map((item, idx) => (
-              <div key={idx} className="xl:w-1/3 md:w-1/2 p-2 flex">
-              <div className="border border-transparent bg-gray-900 p-6 rounded-lg flex flex-col justify-between w-full h-full min-h-[320px]">
-                <div>
-                <h2 className="text-lg text-white font-medium title-font mb-2">
-                  {item.name}
-                </h2>
-                <p className="leading-relaxed text-base">
-                  {item.description}
-                </p>
+              <div key={idx} className="flex">
+                <div className="border border-gray-800 hover:border-cyan-500/50 bg-gray-900/90 backdrop-blur-sm p-5 sm:p-6 rounded-xl flex flex-col justify-between w-full h-full shadow-lg transition-all duration-300 hover:-translate-y-1">
+                  <div>
+                    <h2 className="text-lg sm:text-xl text-white font-semibold title-font mb-2">
+                      {item.name}
+                    </h2>
+                    <p className="leading-relaxed text-sm sm:text-base text-gray-300">
+                      {item.description}
+                    </p>
+                  </div>
+                  <div className="flex items-center justify-between mt-5 pt-4 border-t border-gray-800">
+                    <div className="flex flex-wrap gap-2">
+                      <Link href={item.githubLink} target="_blank">
+                        <button className="text-white bg-cyan-600 hover:bg-cyan-500 py-1.5 px-3 rounded-lg text-xs sm:text-sm font-medium transition-colors">
+                          Source Code
+                        </button>
+                      </Link>
+                      {item.link && (
+                        <Link href={item.link} target="_blank">
+                          <button className="text-white bg-indigo-600 hover:bg-indigo-500 py-1.5 px-3 rounded-lg text-xs sm:text-sm font-medium transition-colors">
+                            Demo
+                          </button>
+                        </Link>
+                      )}
+                    </div>
+                    <div className="w-9 h-9 inline-flex items-center justify-center rounded-full bg-gray-800 text-cyan-400 flex-shrink-0">
+                      <FaCode className="text-lg" />
+                    </div>
+                  </div>
                 </div>
-                <div className="flex justify-between mt-4 items-end">
-                <div>
-                  <Link href={item.githubLink} target="_blank">
-                  <button className="text-white bg-indigo-500 py-2 px-2 focus:outline-none hover:bg-indigo-600 rounded text-base">
-                    Source Code
-                  </button>
-                  </Link>
-                  {item.link && (
-                  <Link href={item.link} target="_blank">
-                    <button className="text-white bg-indigo-500 mx-2 py-2 px-2 focus:outline-none hover:bg-indigo-600 rounded text-base">
-                    Demo
-                    </button>
-                  </Link>
-                  )}
-                </div>
-                <div className="w-10 h-10 inline-flex items-center justify-center rounded-full bg-gray-800 text-indigo-400">
-                  <FaCode className="text-xl" />
-                </div>
-                </div>
-              </div>
               </div>
             ))}
-            </div>
+          </div>
         </div>
       </section>
     </div>
