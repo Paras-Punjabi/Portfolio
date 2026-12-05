@@ -3,38 +3,42 @@
 import { useState, useRef, useEffect } from "react";
 import type { MessageType } from "@/hooks/useLocalStorage";
 import useLocalStorage from "@/hooks/useLocalStorage";
-import { remark } from "remark";
-import html from "remark-html";
+import { renderMarkdownToHtml } from "@/utils/markdownToHtml";
 import { FaUser, FaPaperPlane } from "react-icons/fa";
 import { MdOutlineOpenInNew } from "react-icons/md";
 import { HiX, HiTrash } from "react-icons/hi";
 import { LuBot } from "react-icons/lu";
 import { FaRegMessage } from "react-icons/fa6";
 
+const INITIAL_BOT_MESSAGE: MessageType = {
+  role: "bot",
+  message:
+    "Hey there! 👋 I'm **ParasBot** — Paras's AI assistant. Ask me anything about his technical skills, projects, work experience, or background!",
+};
+
 const SUGGESTED_QUESTIONS = [
-  "💼 Tell me about Experience",
-  "🛠️ What is your tech stack?",
-  "🚀 What projects have you built?",
-  "🎓 Tell me about your education",
+  "💼 Tell me about Paras's experience",
+  "🛠️ What is Paras's tech stack?",
+  "🚀 What projects has Paras built?",
+  "🎓 Tell me about Paras's education",
 ];
 
 export default function Chatbot({ minimize = true }: { minimize: boolean }) {
   const localStorageKey = "chats";
   const recentChatsCount = 6;
   const [isOpen, setIsOpen] = useState<boolean>(!minimize);
-  const [isDisabled, setIsDisabled] = useState<boolean>(false);
+  const [isLocalPending, setIsLocalPending] = useState<boolean>(false);
   const chatWindow = useRef<HTMLDivElement>(null);
-  const { data: messages, setDataInLS: setMessages } = useLocalStorage(
-    localStorageKey,
-    [
-      {
-        role: "bot",
-        message:
-          "Hey there! 👋 I'm **ParasBot** — Paras's AI assistant. Ask me anything about his technical skills, projects, work experience, or background!",
-      },
-    ],
-  );
+  const messagesContainerRef = useRef<HTMLDivElement>(null);
+  const {
+    data: messages,
+    isPending: isRemotePending,
+    setDataInLS: setMessages,
+    appendMessageInLS: appendMessage,
+    setPendingInLS,
+  } = useLocalStorage(localStorageKey, [INITIAL_BOT_MESSAGE]);
   const [messageInput, setMessageInput] = useState("");
+  const isDisabled = isLocalPending || isRemotePending;
 
   const getBotReply = async (messagesArray: MessageType[]): Promise<string> => {
     try {
@@ -46,38 +50,42 @@ export default function Chatbot({ minimize = true }: { minimize: boolean }) {
         body: JSON.stringify(messagesArray),
       });
       const data = await resp.json();
-      return data["data"] || "Sorry, I couldn't process that response.";
+      return (
+        (typeof data?.data === "string" && data.data.trim()) ||
+        "Sorry, I couldn't process that response."
+      );
     } catch {
       return "An error occurred while fetching the response. Please try again.";
     }
   };
 
   const sendMessage = async (text: string) => {
-    if (!text.trim() || isDisabled) return;
+    const trimmed = text.trim();
+    if (!trimmed || isDisabled) return;
 
-    setIsDisabled(true);
-    const messagesArray = [...messages, { role: "user", message: text.trim() }];
+    setIsLocalPending(true);
+    setPendingInLS(true);
+    const cleanHistory = messages.filter((msg) => msg.message !== "LOADING");
+    const messagesArray: MessageType[] = [
+      ...cleanHistory,
+      { role: "user", message: trimmed },
+    ];
 
-    setMessages([
-      ...messages,
-      { role: "user", message: text.trim() },
-      { role: "bot", message: "LOADING" },
-    ]);
+    setMessages(messagesArray);
     setMessageInput("");
 
     const contextSlice =
-      messagesArray.length - 1 <= recentChatsCount
+      messagesArray.length <= recentChatsCount + 1
         ? messagesArray
-        : messagesArray.slice(messagesArray.length - recentChatsCount - 1);
+        : messagesArray.slice(messagesArray.length - (recentChatsCount + 1));
 
-    const reply = await getBotReply(contextSlice);
-
-    const processedReply = await remark().use(html).process(reply);
-    const replyHtml = processedReply.toString();
-
-    messagesArray.push({ role: "bot", message: replyHtml });
-    setMessages(messagesArray);
-    setIsDisabled(false);
+    try {
+      const replyMarkdown = await getBotReply(contextSlice);
+      appendMessage({ role: "bot", message: replyMarkdown });
+    } finally {
+      setPendingInLS(false);
+      setIsLocalPending(false);
+    }
   };
 
   const handleSend = () => {
@@ -85,39 +93,53 @@ export default function Chatbot({ minimize = true }: { minimize: boolean }) {
   };
 
   const handleClearChat = () => {
-    setMessages([
-      {
-        role: "bot",
-        message:
-          "Hey there! 👋 I'm **ParasBot** — Paras's AI assistant. Ask me anything about his technical skills, projects, work experience, or background!",
-      },
-    ]);
+    setPendingInLS(false);
+    setIsLocalPending(false);
+    setMessages([INITIAL_BOT_MESSAGE]);
   };
 
   useEffect(() => {
-    const container = chatWindow.current?.querySelector(
-      ".chat-scroll",
-    ) as HTMLElement | null;
+    const container = messagesContainerRef.current;
     if (!container) return;
     requestAnimationFrame(() => {
       container.scrollTo({ top: container.scrollHeight, behavior: "smooth" });
     });
-  }, [chatWindow]);
+  }, [messages, isOpen, isDisabled]);
 
-  useEffect(() => {
-    const container = chatWindow.current?.querySelector(
-      ".chat-scroll",
-    ) as HTMLElement | null;
-    if (!container) return;
-    requestAnimationFrame(() => {
-      container.scrollTo({ top: container.scrollHeight, behavior: "smooth" });
-    });
-  }, [messages, isOpen]);
+  const showInlineSuggestions = messages.length <= 2;
+
+  const renderSuggestionButtons = (horizontal: boolean) => (
+    <div
+      className={
+        horizontal
+          ? "flex items-center gap-2 overflow-x-auto flex-nowrap chat-scroll pb-1.5"
+          : "flex flex-wrap gap-1.5 sm:gap-2"
+      }
+    >
+      {SUGGESTED_QUESTIONS.map((question, qIdx) => (
+        <button
+          key={qIdx}
+          type="button"
+          disabled={isDisabled}
+          onClick={() => sendMessage(question)}
+          className={`${
+            horizontal ? "flex-shrink-0 whitespace-nowrap" : "text-left"
+          } text-xs bg-gray-800/80 hover:bg-cyan-950/60 text-gray-300 hover:text-cyan-300 border border-gray-700/80 hover:border-cyan-500/40 rounded-full px-3 py-1.5 transition-all shadow-sm disabled:opacity-50`}
+        >
+          {question}
+        </button>
+      ))}
+    </div>
+  );
 
   const renderMessages = () => {
+    const displayMessages = isDisabled
+      ? [...messages, { role: "bot", message: "LOADING" }]
+      : messages;
+
     return (
       <>
-        {messages.map((msg, idx) => {
+        {displayMessages.map((msg, idx) => {
           const isUser = msg.role === "user";
           return (
             <div
@@ -166,10 +188,16 @@ export default function Chatbot({ minimize = true }: { minimize: boolean }) {
                       style={{ animationDelay: "300ms" }}
                     />
                   </div>
+                ) : isUser ? (
+                  <div className="whitespace-pre-wrap break-words">
+                    {msg.message}
+                  </div>
                 ) : (
                   <div
-                    className="whitespace-pre-wrap break-words"
-                    dangerouslySetInnerHTML={{ __html: msg.message }}
+                    className="break-words"
+                    dangerouslySetInnerHTML={{
+                      __html: renderMarkdownToHtml(msg.message),
+                    }}
                   />
                 )}
               </div>
@@ -279,51 +307,54 @@ export default function Chatbot({ minimize = true }: { minimize: boolean }) {
           </div>
 
           {/* Messages Container */}
-          <div className="flex-1 chat-scroll overflow-y-auto p-4 space-y-3.5 bg-gray-950/70">
+          <div
+            ref={messagesContainerRef}
+            className="flex-1 chat-scroll overflow-y-auto p-4 space-y-3.5 bg-gray-950/70"
+          >
             {renderMessages()}
 
-            {/* Suggested prompts on initial state */}
-            {messages.length <= 2 && (
+            {/* Suggested prompts inside message area at start */}
+            {showInlineSuggestions && (
               <div className="pt-2">
                 <p className="text-[11px] text-gray-400 font-medium uppercase tracking-wider mb-2">
                   Suggested Questions
                 </p>
-                <div className="flex flex-wrap gap-1.5 sm:gap-2">
-                  {SUGGESTED_QUESTIONS.map((question, qIdx) => (
-                    <button
-                      key={qIdx}
-                      type="button"
-                      disabled={isDisabled}
-                      onClick={() => sendMessage(question)}
-                      className="text-xs bg-gray-850/80 hover:bg-cyan-950/60 text-gray-300 hover:text-cyan-300 border border-gray-700/80 hover:border-cyan-500/40 rounded-full px-3 py-1.5 transition-all text-left shadow-sm disabled:opacity-50"
-                    >
-                      {question}
-                    </button>
-                  ))}
-                </div>
+                {renderSuggestionButtons(false)}
               </div>
             )}
           </div>
 
-          {/* Input Footer */}
-          <div className="p-3 sm:p-4 border-t border-gray-800/80 bg-gray-900/90 backdrop-blur-md flex items-center gap-2 flex-shrink-0">
-            <input
-              type="text"
-              disabled={isDisabled}
-              value={messageInput}
-              onChange={(e) => setMessageInput(e.target.value)}
-              placeholder="Ask ParasBot anything..."
-              className="flex-1 bg-gray-800/80 border border-gray-700/80 focus:border-cyan-400 focus:bg-gray-800 focus:ring-2 focus:ring-cyan-500/20 rounded-full px-4 py-2.5 text-xs sm:text-sm text-gray-100 placeholder:text-gray-400 outline-none transition-all disabled:opacity-50"
-              onKeyDown={(e) => e.key === "Enter" && handleSend()}
-            />
-            <button
-              onClick={handleSend}
-              disabled={isDisabled || !messageInput.trim()}
-              aria-label="Send Message"
-              className="w-10 h-10 rounded-full bg-gradient-to-r from-cyan-500 to-indigo-600 hover:from-cyan-400 hover:to-indigo-500 text-white flex items-center justify-center shadow-lg shadow-cyan-500/25 transition-all disabled:opacity-40 disabled:cursor-not-allowed hover:scale-105 active:scale-95 flex-shrink-0"
+          {/* Input Footer + Horizontal Suggestions after chat starts */}
+          <div className="border-t border-gray-800/80 bg-gray-900/90 backdrop-blur-md flex-shrink-0">
+            {!showInlineSuggestions && (
+              <div className="px-3 sm:px-4 pt-2.5 pb-1">
+                {renderSuggestionButtons(true)}
+              </div>
+            )}
+
+            <div
+              className={`px-3 pb-3 sm:px-4 sm:pb-4 flex items-center gap-2 ${
+                showInlineSuggestions ? "pt-3 sm:pt-4" : "pt-1"
+              }`}
             >
-              <FaPaperPlane className="text-xs sm:text-sm" />
-            </button>
+              <input
+                type="text"
+                disabled={isDisabled}
+                value={messageInput}
+                onChange={(e) => setMessageInput(e.target.value)}
+                placeholder="Ask ParasBot anything..."
+                className="flex-1 bg-gray-800/80 border border-gray-700/80 focus:border-cyan-400 focus:bg-gray-800 focus:ring-2 focus:ring-cyan-500/20 rounded-full px-4 py-2.5 text-xs sm:text-sm text-gray-100 placeholder:text-gray-400 outline-none transition-all disabled:opacity-50"
+                onKeyDown={(e) => e.key === "Enter" && handleSend()}
+              />
+              <button
+                onClick={handleSend}
+                disabled={isDisabled || !messageInput.trim()}
+                aria-label="Send Message"
+                className="w-10 h-10 rounded-full bg-gradient-to-r from-cyan-500 to-indigo-600 hover:from-cyan-400 hover:to-indigo-500 text-white flex items-center justify-center shadow-lg shadow-cyan-500/25 transition-all disabled:opacity-40 disabled:cursor-not-allowed hover:scale-105 active:scale-95 flex-shrink-0"
+              >
+                <FaPaperPlane className="text-xs sm:text-sm" />
+              </button>
+            </div>
           </div>
         </div>
       )}

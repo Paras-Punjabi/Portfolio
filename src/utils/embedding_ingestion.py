@@ -20,35 +20,40 @@ GEMINI_API_KEY = os.getenv("GEMINI_API_KEY")
 SUPABASE_URL = os.getenv("SUPABASE_URL")
 SUPABASE_SERVICE_KEY = os.getenv("SUPABASE_SERVICE_KEY")
 
-loader = TextLoader("./context.txt")
+context_path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "context.txt")
+loader = TextLoader(context_path, encoding="utf-8")
 docs = loader.load()
 
-splitter = RecursiveCharacterTextSplitter(separators=["\n\n", "\n", ".", " "], chunk_size=800, chunk_overlap=200)
+splitter = RecursiveCharacterTextSplitter(
+    separators=["\n\n", "\n", ". ", " "],
+    chunk_size=800,
+    chunk_overlap=200,
+)
 docs = splitter.split_documents(docs)
 
-supabase_client = create_client(SUPABASE_URL,SUPABASE_SERVICE_KEY)
-embeddings = GoogleGenerativeAIEmbeddings(model=GEMINI_EMBEDDING_MODEL,google_api_key=GEMINI_API_KEY)
+supabase_client = create_client(SUPABASE_URL, SUPABASE_SERVICE_KEY)
+embeddings = GoogleGenerativeAIEmbeddings(model=GEMINI_EMBEDDING_MODEL, google_api_key=GEMINI_API_KEY)
 
-supabase_client.table("documents").delete().neq("content","").execute()
+supabase_client.table("documents").delete().neq("content", "").execute()
 print("Old Embeddings successfully deleted from Supabase.")
 
-vector_store =  SupabaseVectorStore(
+vector_store = SupabaseVectorStore(
     client=supabase_client,
     embedding=embeddings,
     table_name="documents",
-    query_name="match_documents"
+    query_name="match_documents",
 )
 
 vector_store.add_texts(
     texts=[item.page_content for item in docs],
-    metadatas=[item.metadata for item in docs]
+    metadatas=[item.metadata for item in docs],
 )
 
-query = f"""
-{{
-  matchedUser(username: "Paras_Punjabi") {{
+query = """
+{
+  matchedUser(username: "Paras_Punjabi") {
     username
-    profile {{
+    profile {
       realName
       countryName
       ranking
@@ -56,34 +61,33 @@ query = f"""
       starRating
       aboutMe
       userAvatar
-    }}
-    submitStats {{
-      acSubmissionNum {{
+    }
+    submitStats {
+      acSubmissionNum {
         difficulty
         count
-      }}
-    }}
-  }}
-  userContestRanking(username: "Paras_Punjabi") {{
+      }
+    }
+  }
+  userContestRanking(username: "Paras_Punjabi") {
     rating
     globalRanking
     attendedContestsCount
     topPercentage
-  }}
-}}
+  }
+}
 """
 
 headers = {
     "Content-Type": "application/json",
-    "Referer": f"https://leetcode.com/Paras_Punjabi/",
-    "User-Agent": "Mozilla/5.0"
+    "Referer": "https://leetcode.com/Paras_Punjabi/",
+    "User-Agent": "Mozilla/5.0",
 }
 
-res = requests.post("https://leetcode.com/graphql", json={"query": query}, headers=headers)
-data = res.json()
-data = json.dumps(data)
+res = requests.post("https://leetcode.com/graphql", json={"query": query}, headers=headers, timeout=15)
+data = json.dumps(res.json())
 
-doc = Document(page_content=data,metadata={"source":"leetcode_profile","username":"Paras_Punjabi"})
+doc = Document(page_content=data, metadata={"source": "leetcode_profile", "username": "Paras_Punjabi"})
 
 vector_store.add_documents([doc])
 

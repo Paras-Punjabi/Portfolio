@@ -1,43 +1,82 @@
-My name is Paras Punjabi, I am from Indore, Madhya Pradesh. I have completed my B.Tech from National Institute of Technology Patna (NITP) in Computer Science and Engineering (CSE) branch. My areas of interest are Full Stack Web Development, Machine Learning, Deep Learning and Problem Solving. My aspiration is to become a good Software Developer Engineer and contribute more in this field.
+[Profile & Summary]
+My name is Paras Punjabi, originally from Indore, Madhya Pradesh, India. I am a Software Engineer and B.Tech graduate in Computer Science and Engineering (CSE) from the National Institute of Technology Patna (NIT Patna / NITP) with an 8.52 CGPA. I am currently working as an Engineer at Qualcomm. My core areas of expertise include Backend Systems, Distributed Architectures, Full Stack Web Development, Machine Learning, Deep Learning, Generative AI (RAG), and Competitive Programming / Problem Solving.
 
-Working as Engineer at Qualcomm from Oct 2026 to Present (Join date: 5th Oct 2026). Work Done at Qualcomm: Developing MTFpy (Modem Testing Framework in Python), an internal end-to-end modem testing automation framework that enables testers to define and execute complex test scenarios across UE (User Equipment), modem, and Test Equipment (TE). Duration: Oct 2026 - Present.
+[Experience] (Ordered from Current to Past)
+1. Qualcomm — Engineer (Current Company) | Oct 2026 - Present (Joining Date: 5th Oct 2026) | Hyderabad, Telangana, India
+Work Done: Developing MTFpy (Modem Testing Framework in Python), an internal end-to-end modem testing automation framework that enables testers to define and execute complex test scenarios across UE (User Equipment), modem, and Test Equipment (TE).
 
-Working as Product Engineer at TCS from Sept 2024 to Sept 2026. Work Done at TCS: Designed and developed 5+ scalable RESTful backend services using FastAPI, Kafka, Elasticsearch, and ELK Stack, following MVC architecture and SOLID principles to build modular, maintainable, and production-ready daily, weekly, and monthly reporting pipelines. Architected a distributed Kafka-based reporting platform across 4 zones (5–15 circles each) with 5 servers per zone, leveraging Factory, Abstract Factory, and Command patterns to automate parallel generation of 50+ reports per circle for daily, weekly, and monthly reporting workloads and store outputs in Amazon S3. Implemented an asynchronous Kafka-based batch reporting pipeline processing 1M+ Elasticsearch records, using 5 consumer groups across 5 servers to parallelize report generation and background execution, persisting CSV outputs on remote servers and exposing FastAPI download endpoints to enable non-blocking workflows, improve system stability under heavy load, and significantly reduce API timeouts for long-running reports. Built high-performance ETL pipelines processing 100K+ Elasticsearch records, implementing the Builder Pattern for configurable, dynamic queries and the Bridge Pattern for JSON, CSV, and Excel transformations, utilizing multithreading and automated data exports with secure SFTP transfers using Paramiko to reduce report generation time by 60%. Developed and deployed scalable report generation APIs using FastAPI that dynamically queried 100K–300K+ records from multiple Elasticsearch indexes via composite, metric, and bucket aggregations, merged and transformed multi-source datasets using Pandas into a unified DataFrame, and automated Excel exports with embedded Matplotlib visualizations of KPIs for business reporting and analytics. Applied object-oriented design patterns including Strategy, Builder, Factory, Abstract Factory, Command, and Bridge to develop extensible scheduling, reporting, query generation, event-driven workflows, and data transformation components. Engineered a dynamic configuration management system using Python’s ConfigParser to auto-load environment-specific .ini files (local, pre-prod, prod), reducing configuration errors by 90% and enabling seamless environment switching across services. Duration: Sept 2024 - Sept 2026 (2 years 1 month).
+2. Tata Consultancy Services (TCS) — Product Engineer (Python Developer) | Sept 2024 - Sept 2026 (2 years 1 month) | Bengaluru, Karnataka, India
+Work Done:
+- Designed and developed 5+ scalable RESTful backend services using FastAPI, Kafka, Elasticsearch, and ELK Stack, following MVC architecture and SOLID principles for modular daily, weekly, and monthly reporting pipelines.
+- Architected a distributed Kafka-based reporting platform across 4 zones (5-15 circles each) with 5 servers per zone, leveraging Factory, Abstract Factory, and Command patterns to automate parallel generation of 50+ reports per circle and store outputs in Amazon S3.
+- Implemented an asynchronous Kafka-based batch reporting pipeline processing 1M+ Elasticsearch records using 5 consumer groups across 5 servers, persisting CSV outputs on remote servers and exposing FastAPI download endpoints to prevent API timeouts.
+- Built high-performance ETL pipelines processing 100K+ Elasticsearch records using Builder and Bridge design patterns for configurable queries and JSON/CSV/Excel transformations, utilizing multithreading and secure SFTP transfers via Paramiko to reduce report generation time by 60%.
+- Developed FastAPI report APIs querying 100K-300K+ Elasticsearch records via composite, metric, and bucket aggregations, merging multi-source datasets with Pandas, generating automated Excel reports with embedded Matplotlib KPI visualizations, and applying Strategy, Builder, Factory, Abstract Factory, Command, and Bridge patterns.
+- Engineered a dynamic Python ConfigParser configuration loader (.ini files for local, pre-prod, prod), reducing configuration errors by 90%.
 
-NextJS Developer Intern at Debales.AI. Work Done: Worked as a NextJS Developer Intern, I worked on building and maintaining full-stack applications using Next.js v14, TailwindCSS, and Docker.Developed and managed APIs for platforms like debales.ai and brainlox.ai, integrating FastAPI and Express backends and deploying on AWS with DynamoDB database.Designed chatbot-enabled websites using Retrieval-Augmented Generation (RAG) architecture, leveraging open-source LLMs such as OpenAI and Google Gemini along with vector databases like Pinecone and FAISS through Langchain. Duration: Feb 2024 to July 2024.
+3. Debales.AI — NextJS Developer Intern | Feb 2024 - July 2024 (6 months) | Remote, Texas, USA
+Work Done: Built and maintained full-stack applications using Next.js v14, TailwindCSS, and Docker. Developed and managed APIs for platforms like debales.ai and brainlox.ai, integrating FastAPI and Express backends deployed on AWS with Amazon DynamoDB. Designed chatbot-enabled websites using Retrieval-Augmented Generation (RAG) architecture with OpenAI, Google Gemini, Pinecone, FAISS, and LangChain.
 
-College: National Institute of Technology Patna (NITP). Student of Bachelor of Technology(B.Tech) with specialization in Computer Science and Engineering(CSE). Duration: Dec 2020 - May 2024
+[Education]
+College: National Institute of Technology Patna (NIT Patna / NITP), Patna, Bihar, India. Degree: Bachelor of Technology (B.Tech) in Computer Science and Engineering (CSE). Duration: Dec 2020 - May 2024. Score: 8.52 CGPA.
+Class 12: La Sagesse Academy, Indore, Madhya Pradesh, India. Stream: Science (PCM), CBSE Board. Duration: April 2019 - March 2020. Score: 90.8%.
+Class 10: La Sagesse Academy, Indore, Madhya Pradesh, India. CBSE Board. Duration: April 2017 - March 2018. Score: 85.2%.
 
-Class 12: La Sagesse Academy. Student of Science (PCM) in class 12th of CBSE board.Score: 90.8 %.Indore, Madhya Pradesh, India. Duration: April 2019 - March 2020
+[Technical Skills]
+Languages: Python, C/C++, Java, JavaScript, Node.js, TypeScript, HTML5, CSS3, SQL.
+Frontend & Backend: React.js, Next.js, Tailwind CSS, Bootstrap, Vite, Clerk.js, Express.js, Node.js, FastAPI, Flask, WebSockets, REST APIs.
+Databases & Vector Stores: PostgreSQL, MySQL, MongoDB, Amazon DynamoDB, Elasticsearch, ELK Stack, FAISS, Pinecone, Supabase, pgVector, Firebase, Drizzle ORM.
+Cloud, DevOps & Messaging: Amazon Web Services (AWS, Amazon S3), Docker, Kubernetes, Apache Kafka, RabbitMQ, Redis, MinIO S3, Git, GitHub, Linux.
+Data, ML, Deep Learning & Generative AI: NumPy, Pandas, Matplotlib, Scikit-Learn, TensorFlow, PyTorch, OpenCV / Computer Vision, LangChain, LangGraph, Google Gemini / Google Generative AI, OpenAI, RAG Architecture, Model Context Protocol (MCP).
+Core Computer Science & System Design: Data Structures and Algorithms (DSA), OOP, SOLID Principles, Design Patterns (Strategy, Builder, Factory, Abstract Factory, Command, Bridge), Low-Level Design (LLD), High-Level Design (HLD), DBMS, Operating Systems (OS), Computer Networking.
 
-Class 10: La Sagesse Academy. Class 10th of CBSE board. Score: 85.2 %. Duration: April 2017 - March 2018
+[Achievements & Certifications]
+1. Earned AWS Certified AI Practitioner and AWS Certified Solutions Architect - Associate certifications.
+2. Solved 1400+ LeetCode problems, achieving the Knight badge (Max Rating: 1890, Global Rank: 1514).
+3. Scored 92% in NPTEL course: The Joy of Computing Using Python.
 
-Skills: Python,C/C++,Java,JavaScript,NodeJS,ClerkJS,Typescript,HTML,CSS,DSA,ReactJS,NextJS,Vite,ExpressJS,TailwindCSS,Bootstrap,FastAPI,Flask,MongoDB,MySQL,DynamoDB,PostgreSQL,ElasticSearch,Git,AWS Services,Docker,Kubernetes,RabbitMQ,MinIO S3,Kafka,Redis,Numpy,Pandas,Scikit Learn,Tensorflow,PyTorch,Computer Vision,Langchain,Firebase,Supabase,Linux,OpenAI,Pinecone,MCP
+[Contact Details & Social Media Handles]
+Email: paraspunjabi2002@gmail.com
+Mobile / Phone: +918989834510
+Portfolio Website: https://paras-punjabi.vercel.app/
+Resume: https://drive.google.com/file/d/1WmSPWJWljaLP5DN6GzeiLNYABRABfVLf/view
+GitHub: https://github.com/Paras-Punjabi
+LinkedIn: https://www.linkedin.com/in/paras-punjabi-0b7669220/
+LeetCode: https://leetcode.com/Paras_Punjabi/
+Codeforces: https://codeforces.com/profile/Paras_Punjabi
+Instagram: https://www.instagram.com/paras.punjabi.7/
+Facebook: https://www.facebook.com/paras.punjabi.7/
 
-Social Media Handles: GitHub: https://github.com/Paras-Punjabi, Linkedin: https://www.linkedin.com/in/paras-punjabi-0b7669220/, Portfolio: https://paras-punjabi.vercel.app/, Instagram: https://www.instagram.com/paras.punjabi.7, LeetCode: https://leetcode.com/Paras_Punjabi/, Facebook: https://www.facebook.com/paras.punjabi.7/, Codeforces: https://codeforces.com/profile/Paras_Punjabi, Resume: https://drive.google.com/file/d/1WmSPWJWljaLP5DN6GzeiLNYABRABfVLf/view, Mobile Number: +918989834510, Mail: paraspunjabi2002@gmail.com
+[Project - MLCode]
+Project: MLCode is a microservices-based Coding Platform with 5 services for practicing and evaluating Machine Learning problems. Developed 20+ REST APIs using Express.js with PostgreSQL, Clerk authentication, Redis caching, and Next.js. Architected a submission pipeline supporting 100+ concurrent submissions using Apache Kafka, applied HLD/LLD principles, stored user code with MinIO S3, and leveraged Kubernetes to orchestrate services and provision isolated Jupyter Notebook pods for user code execution.
 
-Project: Paras Dive is a full-featured Google Drive clone built using Next.js, React.js, Tailwind CSS, Express.js, and MongoDB, allowing users to upload, remove, and manage files along with performing CRUD operations for notes. It follows the MVC architecture, with the frontend hosted on Vercel, backend on Render, and database on MongoDB Atlas. GitHub link: https://github.com/Paras-Punjabi/Paras-Drive
+[Project - Paras Drive]
+Project: Paras Drive is a full-featured Google Drive clone built using Next.js, React.js, Tailwind CSS, Express.js, and MongoDB, allowing users to upload, remove, and manage files along with performing CRUD operations for notes. It follows the MVC architecture, with the frontend hosted on Vercel, backend on Render, and database on MongoDB Atlas. GitHub link: https://github.com/Paras-Punjabi/Paras-Drive
 
-Project: Personal Portfolio Website is a NextJS Website which uses supabase postgres database where I have stored all my projects. Also I have used supabase pgVector to store the embeddings which is used by my chatbot integrated in this website made using langchain, langchain_google_genai, and also supports markdown rendering inside the chatbox. Also integrated automatic mailing system using emailjs triggered when user submits then contact form.  
+[Project - Personal Portfolio Website]
+Project: Personal Portfolio Website is a Next.js web application using Supabase PostgreSQL to store projects and Supabase pgVector to store embeddings for the integrated ParasBot AI chatbot built with LangChain and Google Gemini (`@langchain/google-genai`), featuring Markdown-to-HTML chat rendering and automated EmailJS notifications triggered when visitors submit the contact form. Live URL: https://paras-punjabi.vercel.app/
 
-Project: PDF-GPT is a Retrieval-Augmented Generation (RAG) application built with FastAPI, Vite, PostgreSQL, LangChain, and FAISS, enabling users to upload PDFs and ask context-based questions using Google Generative AI, supporting multiple chat sessions with unique contexts. GitHub link: https://github.com/Paras-Punjabi/PDF-GPT
+[Project - PDF-GPT]
+Project: PDF-GPT is a Retrieval-Augmented Generation (RAG) PDF QA application built with FastAPI, Vite, PostgreSQL, LangChain, FAISS (10K+ chunks), and Google Generative AI, handling 100+ page PDF uploads with 10+ REST APIs for file uploads, query handling, and multi-session chat management (create, rename, delete). GitHub link: https://github.com/Paras-Punjabi/PDF-GPT
 
-Project: PixTweak is a FastAPI-powered image transformation web app inspired by ImageKit.io that performs real-time transformations such as resizing, rotation, flipping, and adding text via URL parameters, using OpenCV, NumPy, RabbitMQ, MySQL, Docker, and Docker Compose. GitHub link: https://github.com/Paras-Punjabi/PixTweak
+[Project - PixTweak]
+Project: PixTweak is a FastAPI-powered on-demand image transformation web app inspired by ImageKit.io that performs real-time transformations (resize, rotate, flip, add text) at ~100ms latency via URL parameters, built with OpenCV, NumPy, 10+ OOP/MVC REST APIs, RabbitMQ for 50+ simultaneous async requests, MySQL, and Docker. GitHub link: https://github.com/Paras-Punjabi/PixTweak
 
+[Project - Visual Science]
 Project: Visual Science is a hackathon project developed during HackNITP 4.0 that demonstrates scientific concepts using custom-made animations with Node.js, Express.js, EJS, Bootstrap 5, and HTML5 canvas. GitHub link: https://github.com/Paras-Punjabi/Hackathon-Competition-HackNITP-4.0-
 
+[Project - Two-Stream Network for Vision-Based Human Activity Recognition]
 Project: Two-Stream Network for Vision-Based Human Activity Recognition uses Python, TensorFlow/Keras, ConvLSTM2D, CNN, and attention mechanisms to detect and classify violent actions in videos, showcasing skills in computer vision and deep learning. GitHub link: https://github.com/Paras-Punjabi/TWO-STREAM-NETWORK-FOR-VISION-BASED-VOILENCE-DETECTION
 
-Project: Notepad - Clone is a Python desktop app built with Tkinter that replicates the functionality of Windows Notepad while adding the ability to execute Python and Node.js code directly within the editor. GitHub link: https://github.com/Paras-Punjabi/Python-Projects/tree/master/Notepad
+[Project - Notepad Clone & Chatting App]
+Project: Notepad - Clone is a Python desktop app built with Tkinter that replicates Windows Notepad while adding the ability to execute Python and Node.js code directly within the editor. GitHub link: https://github.com/Paras-Punjabi/Python-Projects/tree/master/Notepad
+Project: Chatting App is a Python desktop application using Tkinter, Socket, and Threading modules, supporting multi-client real-time communication through a graphical interface for both client and server. GitHub link: https://github.com/Paras-Punjabi/Python-Projects/tree/master/Chatting%20App
 
-Project: Chatting App is another Python desktop application using Tkinter, Socket, and Threading modules, supporting multi-client real-time communication through a graphical interface for both client and server. GitHub link: https://github.com/Paras-Punjabi/Python-Projects/tree/master/Chatting%20App
+[Project - Frontend & Web Mini Projects]
+Project: Snake Game recreates the classic arcade experience using HTML5, CSS3, and Vanilla JavaScript with canvas gameplay and collision logic. GitHub link: https://github.com/Paras-Punjabi/Snake-Game
+Project: Calendar App is a JavaScript-based calendar built with HTML5, CSS3, and Bootstrap 5, allowing users to navigate months and years while storing events in LocalStorage. GitHub link: https://github.com/Paras-Punjabi/Calendar-App
+Project: Visualizer App is a camera-based web app made with HTML5, CSS3, and JavaScript that applies real-time filters using Navigator and MediaRecorder APIs. GitHub link: https://github.com/Paras-Punjabi/Visualizer-Camera-Effects-
+Project: iSangeet Music App is a web-based music player built using HTML5, CSS3, and JavaScript featuring a 14-song playlist, draggable timeline, volume equalizer, and offline download. GitHub link: https://github.com/Paras-Punjabi/iSangeet-Music-App
 
-Project: Snake Game recreates the classic arcade experience using HTML5, CSS3, and Vanilla JavaScript, implementing smooth gameplay and collision logic through the canvas element. GitHub link: https://github.com/Paras-Punjabi/Snake-Game
-
-Project: Calendar App is a JavaScript-based calendar built with HTML5, CSS3, and Bootstrap 5, allowing users to navigate months and years while storing important events in LocalStorage. GitHub link: https://github.com/Paras-Punjabi/Calendar-App
-
-Project: Visualizer App is a camera-based web app made with HTML5, CSS3, and JavaScript that applies real-time filters using the Navigator and Media Recorder APIs, allowing users to capture and record videos with dynamic effects. GitHub link: https://github.com/Paras-Punjabi/Visualizer-Camera-Effects-
-
+[Project - Music Mood Classification Model]
 Project: Music Mood Classification Model is a deep learning project using TensorFlow/Keras, Librosa, and Scikit-learn to classify audio clips into moods such as happy, sad, or romantic, achieving accuracies up to 86% on Kaggle datasets. GitHub link: https://github.com/Paras-Punjabi/music-mood-classification
-
-Project: iSangeet Music App is a web-based music player built using HTML5, CSS3, and JavaScript, featuring a playlist of 14 songs, draggable timeline, volume equalizer, and a download option for offline listening. GitHub link: https://github.com/Paras-Punjabi/iSangeet-Music-App.

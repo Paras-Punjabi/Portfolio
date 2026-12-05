@@ -3,6 +3,7 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
+    "embedding-ingestion": "python ./src/utils/embedding_ingestion.py",
     "dev": "next dev",
     "migrate": "npx drizzle-kit push",
     "build": "next build",
