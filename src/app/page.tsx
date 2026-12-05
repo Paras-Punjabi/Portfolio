@@ -14,6 +14,7 @@ import {
   FaFileAlt,
   FaLongArrowAltRight,
   FaCode,
+  FaEnvelope,
 } from "react-icons/fa";
 import { SiLeetcode } from "react-icons/si";
 
@@ -158,9 +159,10 @@ export default function HomePage() {
 
                   <Link
                     href="/contact"
-                    className="whitespace-nowrap border border-gray-700 hover:border-cyan-400/80 bg-gray-800/80 hover:bg-gray-800 text-gray-200 hover:text-white font-semibold text-sm sm:text-base px-5 py-2.5 rounded-xl transition-all shadow-md hover:-translate-y-0.5 active:translate-y-0"
+                    className="whitespace-nowrap border border-gray-700 hover:border-cyan-400/80 bg-gray-800/80 hover:bg-gray-800 text-gray-200 hover:text-white font-semibold text-sm sm:text-base px-5 py-2.5 rounded-xl transition-all shadow-md hover:-translate-y-0.5 active:translate-y-0 flex items-center gap-2"
                   >
-                    Get in Touch
+                    <FaEnvelope className="text-cyan-400 text-sm" />
+                    <span>Get in Touch</span>
                   </Link>
                 </div>
               </div>
