@@ -1,0 +1,51 @@
+# Paras Punjabi
+
+> Software Engineer at Qualcomm and B.Tech Computer Science & Engineering (CSE) graduate from National Institute of Technology Patna (NIT Patna, 8.52 CGPA). Specializing in backend microservices, distributed streaming architectures, full-stack web development, and Generative AI (RAG). AWS Certified Solutions Architect – Associate & AWS Certified AI Practitioner.
+
+## Portfolio Pages
+- [Home & About](https://paras-punjabi.vercel.app/): Overview, profile summary, certifications, resume link, and interactive ParasBot assistant.
+- [Timeline](https://paras-punjabi.vercel.app/timeline): Chronological work experience and academic history.
+- [Skills](https://paras-punjabi.vercel.app/skills): Complete technical stack across backend, cloud, AI/ML, and frontend.
+- [Work](https://paras-punjabi.vercel.app/work): Featured software engineering, microservices, and AI/ML projects.
+- [ParasBot AI Assistant](https://paras-punjabi.vercel.app/chatbot): Interactive RAG-powered AI assistant for visitors.
+- [Contact](https://paras-punjabi.vercel.app/contact): Contact form and social profiles.
+
+## Work Experience (Current to Past)
+1. **Qualcomm — Engineer** (Oct 2026 – Present, Hyderabad, India): Developing MTFpy (Modem Testing Framework in Python), an internal end-to-end modem testing automation framework across UE (User Equipment), modem, and Test Equipment (TE).
+2. **Tata Consultancy Services (TCS) — Product Engineer** (Sept 2024 – Sept 2026, Bengaluru, India): Built 5+ scalable FastAPI microservices, distributed multi-zone Apache Kafka reporting platforms storing outputs in Amazon S3, asynchronous batch pipelines processing 1M+ Elasticsearch records, ETL pipelines with Strategy/Builder/Factory/Command/Bridge design patterns (60% faster report generation), Matplotlib KPI Excel reports, and ConfigParser environment loaders (90% fewer configuration errors).
+3. **Debales.AI — NextJS Developer Intern** (Feb 2024 – July 2024, Remote): Built full-stack applications with Next.js 14, Tailwind CSS, Docker, FastAPI, Express.js, AWS DynamoDB, and RAG chatbots with OpenAI, Google Gemini, Pinecone, FAISS, and LangChain.
+
+## Education
+- **National Institute of Technology Patna (NIT Patna)**: B.Tech in Computer Science & Engineering (Dec 2020 – May 2024), CGPA: 8.52.
+- **La Sagesse Academy, Indore**: Class 12 CBSE PCM (90.8%, 2019–2020), Class 10 CBSE (85.2%, 2017–2018).
+
+## Achievements & Certifications
+- AWS Certified Solutions Architect – Associate
+- AWS Certified AI Practitioner
+- LeetCode Knight badge — 1400+ problems solved (Max Rating: 1890, Global Rank: 1514)
+- 92% score in NPTEL course: *The Joy of Computing Using Python*
+
+## Technical Skills
+- **Languages**: Python, C/C++, Java, JavaScript, TypeScript, SQL, HTML5, CSS3
+- **Backend & Frontend**: FastAPI, Flask, Node.js, Express.js, React.js, Next.js, Tailwind CSS, WebSockets, REST APIs
+- **Databases & Search**: PostgreSQL, MySQL, MongoDB, Amazon DynamoDB, Elasticsearch, ELK Stack, FAISS, Pinecone, Supabase pgVector, Drizzle ORM
+- **Cloud, DevOps & Messaging**: AWS (S3, DynamoDB), Docker, Kubernetes, Apache Kafka, RabbitMQ, Redis, MinIO S3, Git, Linux
+- **AI / ML / GenAI**: LangChain, LangGraph, RAG Architecture, Google Gemini, OpenAI, MCP, PyTorch, TensorFlow, Scikit-Learn, Pandas, NumPy, Matplotlib, OpenCV
+- **Core CS**: Data Structures & Algorithms (DSA), OOP, SOLID Principles, Design Patterns, LLD, HLD, DBMS, OS, Computer Networking
+
+## Featured Projects
+- **MLCode**: Microservices ML coding evaluation platform (5 services, 20+ Express.js REST APIs, PostgreSQL, Redis, Kafka handling 100+ concurrent submissions, MinIO S3, Kubernetes provisioning Jupyter Notebook pods, Next.js).
+- **PDF-GPT**: RAG PDF Q&A web app using FastAPI, Vite, PostgreSQL, LangChain, FAISS (10K+ chunks), and Google Generative AI ([GitHub](https://github.com/Paras-Punjabi/PDF-GPT)).
+- **PixTweak**: On-demand image transformation API (~100ms latency) built with FastAPI, OpenCV, RabbitMQ, MySQL, and Docker ([GitHub](https://github.com/Paras-Punjabi/PixTweak)).
+- **Paras Drive**: Full-stack Google Drive clone using Next.js, React, Tailwind CSS, Express.js, and MongoDB ([GitHub](https://github.com/Paras-Punjabi/Paras-Drive)).
+- **Two-Stream Network for Vision-Based Human Activity Recognition**: Deep learning video violence detection with TensorFlow/Keras, ConvLSTM2D, CNN, and attention ([GitHub](https://github.com/Paras-Punjabi/TWO-STREAM-NETWORK-FOR-VISION-BASED-VOILENCE-DETECTION)).
+
+## Profiles & Contact
+- Email: paraspunjabi2002@gmail.com
+- GitHub: https://github.com/Paras-Punjabi
+- LinkedIn: https://www.linkedin.com/in/paras-punjabi-0b7669220/
+- LeetCode: https://leetcode.com/Paras_Punjabi/
+- Codeforces: https://codeforces.com/profile/Paras_Punjabi
+- Instagram: https://www.instagram.com/paras.punjabi.7/
+- Facebook: https://www.facebook.com/paras.punjabi.7/
+- Resume: https://drive.google.com/file/d/1WmSPWJWljaLP5DN6GzeiLNYABRABfVLf/view

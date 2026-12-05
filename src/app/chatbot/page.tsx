@@ -24,6 +24,13 @@ export const metadata: Metadata = {
     ],
     siteName: "Paras Punjabi Portfolio",
   },
+  twitter: {
+    card: "summary_large_image",
+    title: "Paras Punjabi — ParasBot AI Assistant",
+    description:
+      "Chat with ParasBot, a RAG-powered AI assistant built with Next.js, LangChain, Gemini, and Supabase pgVector.",
+    images: ["https://paras-punjabi.vercel.app/chatbot.png"],
+  },
   keywords: [
     "Paras Punjabi",
     "Chatbot",

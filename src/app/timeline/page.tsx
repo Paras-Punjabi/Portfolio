@@ -1,4 +1,5 @@
 import Navbar from "@/components/Navbar";
+import Footer from "@/components/Footer";
 import React from "react";
 import type { Metadata } from "next";
 
@@ -16,12 +17,21 @@ export const metadata: Metadata = {
       "Explore the professional journey of Paras Punjabi — from early projects to advanced work in Python, FastAPI, React, Next.js, Node.js, TensorFlow, PyTorch, OpenCV, LangChain, Docker, Kubernetes, SQL, Kafka, working as NextJS Developer Intern at Debales.AI, Product Engineer (Backend Developer) at Tata Consultancy Services (TCS), and currently working as Engineer at Qualcomm.",
     images: [
       {
-        url: "https://paras-punjabi.vercel.app/favicon.png",
-        alt: "Paras Punjabi - Timeline",
+        url: "https://paras-punjabi.vercel.app/og-image.png",
+        width: 1200,
+        height: 630,
+        alt: "Paras Punjabi — Experience & Education Timeline",
         type: "image/png",
       },
     ],
     siteName: "Paras Punjabi Portfolio",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Paras Punjabi — Experience & Education Timeline",
+    description:
+      "Career journey of Paras Punjabi: Engineer at Qualcomm, Product Engineer at TCS, NextJS Developer Intern at Debales.AI, and B.Tech CSE at NIT Patna.",
+    images: ["https://paras-punjabi.vercel.app/og-image.png"],
   },
   keywords: [
     "Paras Punjabi",
@@ -152,7 +162,7 @@ const Timeline = () => {
     <>
       <div className="edu-bg min-h-screen flex flex-col">
         <Navbar hidetitle={false} />
-        <div className="w-11/12 sm:w-10/12 md:w-9/12 lg:w-8/12 xl:w-7/12 mx-auto relative py-6 sm:py-10 flex-1">
+        <main className="w-full max-w-7xl mx-auto px-4 sm:px-8 lg:px-12 relative py-6 sm:py-10 flex-1">
           <div className="text-center mb-8 sm:mb-12">
             <h1 className="text-3xl sm:text-4xl md:text-5xl font-bold title-font text-white">
               Experience & Education
@@ -173,7 +183,7 @@ const Timeline = () => {
                 {/* Timeline connector line */}
                 <div className="w-5 sm:w-8 h-[2px] bg-cyan-400/80 absolute left-0 top-[29px] z-0" />
 
-                <div
+                <article
                   className="transform transition hover:-translate-y-1 px-4 py-4 sm:px-6 sm:py-5 text-white bg-gray-900/85 backdrop-blur-sm border border-gray-800 hover:border-cyan-500/50 rounded-xl shadow-xl"
                 >
                   <div className="flex flex-col justify-evenly items-start w-full">
@@ -232,11 +242,12 @@ const Timeline = () => {
                       </span>
                     </div>
                   </div>
-                </div>
+                </article>
               </div>
             );
           })}
-        </div>
+        </main>
+        <Footer />
       </div>
     </>
   );

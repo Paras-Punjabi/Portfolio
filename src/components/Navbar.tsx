@@ -4,7 +4,6 @@ import React, { useState } from 'react';
 import { HiMenu, HiX } from 'react-icons/hi';
 
 const navLinks = [
-  { href: "/about", label: "About" },
   { href: "/timeline", label: "Timeline" },
   { href: "/skills", label: "Skills" },
   { href: "/work", label: "Work" },

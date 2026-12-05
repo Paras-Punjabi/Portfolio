@@ -1,5 +1,6 @@
 "use client";
 import Navbar from "@/components/Navbar";
+import Footer from "@/components/Footer";
 import Link from "next/link";
 import React, { useEffect, useState } from "react";
 import emailjs from "@emailjs/browser";
@@ -74,7 +75,7 @@ const ContactForm = () => {
           <Toaster position="bottom-right" />
         </div>
         <Navbar hidetitle={false} />
-        <section className="text-gray-300 body-font relative flex-1 flex items-center justify-center px-4 sm:px-6 lg:px-8 py-8 sm:py-14">
+        <main className="text-gray-300 body-font relative flex-1 flex items-center justify-center px-4 sm:px-6 lg:px-8 py-8 sm:py-14">
           {/* Ambient Glows */}
           <div className="absolute top-1/4 left-1/2 -translate-x-1/2 w-96 h-96 bg-cyan-500/10 rounded-full blur-3xl pointer-events-none" />
           <div className="absolute bottom-10 right-1/4 w-80 h-80 bg-indigo-500/10 rounded-full blur-3xl pointer-events-none" />
@@ -86,9 +87,9 @@ const ContactForm = () => {
                 <span className="text-cyan-400 text-xs sm:text-sm font-semibold tracking-wider uppercase">
                   Let&apos;s Connect
                 </span>
-                <h2 className="text-2xl sm:text-3xl font-bold text-white mt-1">
+                <h1 className="text-2xl sm:text-3xl font-bold text-white mt-1">
                   Get in Touch
-                </h2>
+                </h1>
                 <p className="text-gray-400 text-xs sm:text-sm mt-3 leading-relaxed">
                   Have a question, collaboration idea, or opportunity? Feel free to reach out. I&apos;d love to hear from you!
                 </p>
@@ -242,7 +243,8 @@ const ContactForm = () => {
               </form>
             </div>
           </div>
-        </section>
+        </main>
+        <Footer />
       </div>
     </>
   );

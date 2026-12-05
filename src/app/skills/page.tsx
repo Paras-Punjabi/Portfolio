@@ -1,4 +1,5 @@
 import Navbar from '@/components/Navbar'
+import Footer from '@/components/Footer'
 import React from 'react'
 import { FaAws, FaDocker, FaGitAlt, FaJava, FaNodeJs, FaPython, FaReact } from "react-icons/fa";
 import { TbBinaryTree, TbBrandCpp, TbBrandElastic } from "react-icons/tb";
@@ -25,12 +26,21 @@ export const metadata: Metadata = {
       "Discover the technical skills of Paras Punjabi across Python, C/C++, Java, JavaScript, NodeJS, ClerkJS, Typescript, HTML, CSS, DSA, ReactJS, NextJS, Vite, ExpressJS, TailwindCSS, Bootstrap, FastAPI, Flask, MongoDB, MySQL, DynamoDB, PostgreSQL, Pinecone, ElasticSearch, Git, AWS, Docker, Kubernetes, RabbitMQ, MinIO S3, Kafka, Redis, Numpy, Pandas, Scikit, Tensorflow, PyTorch, Computer, Langchain, Firebase, Supabase, Linux, OpenAI. Showcasing expertise in AI, ML, RAG, and full-stack development.",
     images: [
       {
-        url: "https://paras-punjabi.vercel.app/favicon.png",
-        alt: "Paras Punjabi - Skills",
+        url: "https://paras-punjabi.vercel.app/og-image.png",
+        width: 1200,
+        height: 630,
+        alt: "Paras Punjabi — Technical Skills",
         type: "image/png",
       },
     ],
     siteName: "Paras Punjabi Portfolio",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Paras Punjabi — Tech Stack & Skills",
+    description:
+      "Python, FastAPI, Kafka, Next.js, React, PostgreSQL, AWS, Docker, Kubernetes, LangChain, and Generative AI skills of Paras Punjabi.",
+    images: ["https://paras-punjabi.vercel.app/og-image.png"],
   },
   keywords: [
     "Paras Punjabi",
@@ -131,7 +141,7 @@ const Skills = () => {
   return (
     <div className="skills-bg min-h-screen flex flex-col">
       <Navbar hidetitle={false} />
-      <div className="container px-4 sm:px-6 lg:px-8 py-8 sm:py-12 mx-auto flex-1 flex flex-col items-center">
+      <main className="container px-4 sm:px-6 lg:px-8 py-8 sm:py-12 mx-auto flex-1 flex flex-col items-center">
         <div className="flex flex-col text-center w-full mb-8 sm:mb-12 text-white">
           <h1 className="text-3xl sm:text-4xl md:text-5xl font-bold tracking-wider">TECH STACK</h1>
           <p className="text-gray-300 text-sm sm:text-base mt-2">Technologies, frameworks, and tools I work with</p>
@@ -154,7 +164,8 @@ const Skills = () => {
             );
           })}
         </div>
-      </div>
+      </main>
+      <Footer />
     </div>
   );
 };
